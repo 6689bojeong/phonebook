@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>전화번호 관리 시스템</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>전화번호 관리 시스템</h1>
+
+    <div class="form-card">
+      <h2>연락처 추가</h2>
+      <form id="add-form">
+        <div class="form-row">
+          <input type="text" id="input-name" placeholder="이름 *" required>
+          <input type="tel" id="input-phone" placeholder="전화번호 *" required>
+          <input type="text" id="input-memo" placeholder="메모 (선택)">
+          <button type="submit">추가</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="table-card">
+      <table id="contacts-table">
+        <thead>
+          <tr>
+            <th>이름</th>
+            <th>전화번호</th>
+            <th>메모</th>
+            <th>작업</th>
+          </tr>
+        </thead>
+        <tbody id="contacts-body">
+          <tr><td colspan="4" class="loading">불러오는 중...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="app.js"></script>
+</body>
+</html>
