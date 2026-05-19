@@ -19,13 +19,21 @@ async function renderContacts() {
   const tbody = document.getElementById('contacts-body')
   tbody.innerHTML = '<tr><td colspan="4" class="loading">불러오는 중...</td></tr>'
 
-  const { data, error } = await sb
-    .from('contacts')
-    .select('*')
-    .order('created_at', { ascending: false })
+  let data, error
+  try {
+    ;({ data, error } = await sb
+      .from('contacts')
+      .select('*')
+      .order('created_at', { ascending: false }))
+  } catch (e) {
+    tbody.innerHTML = `<tr><td colspan="4" class="error">연결 오류: ${escapeHtml(e.message)}</td></tr>`
+    console.error('[phonebook] renderContacts exception:', e)
+    return
+  }
 
   if (error) {
     tbody.innerHTML = `<tr><td colspan="4" class="error">오류: ${escapeHtml(error.message)}</td></tr>`
+    console.error('[phonebook] supabase error:', error)
     return
   }
 
